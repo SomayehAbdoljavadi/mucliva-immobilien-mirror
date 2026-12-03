@@ -22,8 +22,8 @@ export function TeamContacts() {
         <div className="team-contacts-grid">
           {people.map(({ card, name, title, specialty }) => (
             <Link key={card.slug} to={card.paths.de} className="team-contact-card">
-              <img src={card.photo.small} width="640" height="800" loading="lazy"
-                alt={en ? `Portrait of ${name}, ${title.en} at MUCLIVA Immobilien` : `Porträt von ${name}, ${title.de} bei MUCLIVA Immobilien`} />
+              <span className="team-contact-photo"><img src={card.photo.small} width="640" height="800" loading="lazy"
+                alt={en ? `Portrait of ${name}, ${title.en} at MUCLIVA Immobilien` : `Porträt von ${name}, ${title.de} bei MUCLIVA Immobilien`} /></span>
               <div className="team-contact-body">
                 <h3>{name}</h3>
                 <p className="team-contact-title">{title[language]}</p>
