@@ -33,6 +33,7 @@ import { Route as EnPrivacyPolicyRouteImport } from './routes/en/privacy-policy'
 import { Route as EnPropertiesRouteImport } from './routes/en/properties'
 import { Route as EnSellRouteImport } from './routes/en/sell'
 import { Route as EnValuationRouteImport } from './routes/en/valuation'
+import { Route as ApiPublicInquiryRouteImport } from './routes/api/public/inquiry'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -155,6 +156,11 @@ const EnValuationRoute = EnValuationRouteImport.update({
   path: '/en/valuation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicInquiryRoute = ApiPublicInquiryRouteImport.update({
+  id: '/api/public/inquiry',
+  path: '/api/public/inquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en': typeof EnIndexRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/en/sell'
     | '/en/valuation'
     | '/en/'
+    | '/api/public/inquiry'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/en/sell'
     | '/en/valuation'
     | '/en'
+    | '/api/public/inquiry'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/en/sell'
     | '/en/valuation'
     | '/en/'
+    | '/api/public/inquiry'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -353,6 +365,7 @@ export interface RootRouteChildren {
   EnSellRoute: typeof EnSellRoute
   EnValuationRoute: typeof EnValuationRoute
   EnIndexRoute: typeof EnIndexRoute
+  ApiPublicInquiryRoute: typeof ApiPublicInquiryRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -526,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnValuationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/inquiry': {
+      id: '/api/public/inquiry'
+      path: '/api/public/inquiry'
+      fullPath: '/api/public/inquiry'
+      preLoaderRoute: typeof ApiPublicInquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -561,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnSellRoute: EnSellRoute,
   EnValuationRoute: EnValuationRoute,
   EnIndexRoute: EnIndexRoute,
+  ApiPublicInquiryRoute: ApiPublicInquiryRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
