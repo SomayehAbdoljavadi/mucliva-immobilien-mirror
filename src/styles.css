@@ -399,3 +399,21 @@ html[dir="rtl"] .hero-content { text-align:right; }
 .mobile-nav .language-switch--mobile{display:flex;justify-content:flex-start;gap:6px;padding-top:18px;font-size:13px}
 .mobile-nav .language-switch--mobile a{display:inline-block;padding-block:6px}
 @media(max-width:900px){.language-switch--desktop{display:none}}
+
+/* Team contacts on the contact page */
+.team-contacts { border-top:1px solid var(--border); }
+.team-contacts .eyebrow { color:var(--gold); margin-bottom:12px; }
+.team-contacts-sub { color:var(--muted-foreground); margin-top:10px; }
+.team-contacts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:40px; max-width:880px; }
+.team-contact-card { display:flex; flex-direction:column; background:var(--card); color:var(--card-foreground); border:1px solid color-mix(in oklch,var(--gold) 45%,transparent); text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.team-contact-card img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center top; display:block; }
+.team-contact-body { padding:24px 24px 26px; border-top:2px solid var(--gold); display:flex; flex-direction:column; flex:1; }
+.team-contact-body h3 { font-size:26px; margin:0; }
+.team-contact-title { margin:6px 0 0; font-weight:600; }
+.team-contact-specialty { margin:4px 0 0; color:var(--muted-foreground); font-size:13px; }
+.team-contact-cta { margin-top:auto; padding-top:20px; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--foreground); }
+.team-contact-card:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 14px 30px color-mix(in oklch,var(--forest) 16%,transparent); }
+.team-contact-card:hover .team-contact-cta { color:var(--gold); }
+.team-contact-card:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+@media(max-width:650px) { .team-contacts-grid { grid-template-columns:1fr; gap:24px; } }
+@media(prefers-reduced-motion:reduce) { .team-contact-card { transition:none; } .team-contact-card:hover { transform:none; } }
