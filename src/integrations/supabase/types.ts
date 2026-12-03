@@ -17,7 +17,7 @@ export type Database = {
       property_inquiries: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           email: string
           id: string
           kind: string
@@ -28,9 +28,10 @@ export type Database = {
           retention_note: string
           retention_status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email: string
           id?: string
           kind: string
@@ -43,7 +44,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string
           id?: string
           kind?: string
@@ -62,7 +63,10 @@ export type Database = {
     }
     Functions: {
       erase_inquiries_for_email: { Args: { p_email: string }; Returns: number }
-      purge_expired_inquiries: { Args: never; Returns: number }
+      purge_expired_inquiries: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       save_property_inquiry: {
         Args: {
           p_details: Json
