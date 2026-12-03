@@ -407,7 +407,9 @@ html[dir="rtl"] .hero-content { text-align:right; }
 .team-contacts-grid { display:grid; grid-template-columns:repeat(2,220px); justify-content:center; gap:20px; margin:36px auto 0; }
 .team-contact-card { display:flex; flex-direction:column; align-items:center; background:var(--card); color:var(--card-foreground); border:1px solid color-mix(in oklch,var(--gold) 45%,transparent); border-top:2px solid var(--gold); padding:20px 14px 18px; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .team-contact-photo { width:110px; height:110px; border-radius:50%; border:1.5px solid var(--gold); padding:2px; background:var(--card); display:block; flex-shrink:0; }
-.team-contact-photo img { width:100%; height:100%; aspect-ratio:1/1; border-radius:50%; object-fit:cover; object-position:42% 22%; transform:scale(1.9); transform-origin:42% 22%; display:block; }
+.team-contact-photo img { width:100%; height:100%; aspect-ratio:1/1; border-radius:50%; object-fit:cover; object-position:center top; transform:scale(var(--photo-zoom,1.3)); transform-origin:var(--photo-focus,62% 28%); display:block; }
+.team-contact-card[href$="mehdi"] .team-contact-photo { --photo-zoom:1.12; --photo-focus:92% 22%; }
+.team-contact-card[href$="kiarash"],.team-contact-card[href$="kiarash-pahlevani"] { --photo-zoom:1.12; --photo-focus:92% 20%; }
 .team-contact-photo { overflow:hidden; clip-path:circle(50%); }
 .team-contact-body { padding-top:14px; display:flex; flex-direction:column; align-items:center; flex:1; }
 .team-contact-body h3 { font-size:18px; margin:0; }
