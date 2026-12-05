@@ -1,5 +1,10 @@
 # MUCLIVA website
 
+## Seller preparation checklist
+- [ ] Add bilingual property description and interactive AI-generated checklist on the valuation page.
+- [ ] Add validated, abuse-limited AI Gateway generation without storing property descriptions.
+- [ ] Verify real generation, errors, and desktop/mobile layouts.
+
 - [x] Inspect references and extract official logo.
 - [x] Build shared design, navigation, footer and eight content pages.
 - [x] Implement inquiry wizards, contact submission and property filters.

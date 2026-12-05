@@ -98,6 +98,11 @@ export function DatenschutzPage() {
       <section className="legal-block">
         <p>Weitere Angaben zum Anbieter finden Sie im <Link to="/impressum">Impressum</Link>.</p>
       </section>
+      <section className="legal-block">
+        <h2>9. KI-gestützte Vorbereitungscheckliste</h2>
+        <p>Die freiwillige Vorbereitungscheckliste verarbeitet Ihre Immobilienbeschreibung nach Ihrer ausdrücklichen Einwilligung über Lovable AI Gateway mit einem KI-Modell von OpenAI. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Bitte geben Sie keine Namen, Kontaktdaten oder genaue Adresse ein. Die Beschreibung und das Ergebnis werden nicht in unserer Datenbank oder im dauerhaften Browserspeicher gespeichert und nicht per E-Mail versendet. Das verwendete Modell wird über einen Endpunkt mit Nullspeicherung beim Modellanbieter aufgerufen. Technische Verarbeitung durch die Plattform bleibt erforderlich; mögliche Drittlandübermittlungen sind vor Veröffentlichung rechtlich zu prüfen.</p>
+        <p>Zur Missbrauchsabwehr speichern wir ausschließlich signierte, nicht im Klartext lesbare Netzwerkkennungen, Anfragezähler und einmalige Sicherheitskennungen für höchstens eine Stunde; abgelaufene Einträge werden bei der nächsten Nutzung entfernt. Grundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Checkliste ist keine automatische Preisbewertung, kein Gutachten und keine Rechtsberatung. Sie können Ihre Einwilligung für zukünftige Verarbeitungen widerrufen, indem Sie die Funktion nicht weiter nutzen oder uns kontaktieren.</p>
+      </section>
     </article>
   );
 }

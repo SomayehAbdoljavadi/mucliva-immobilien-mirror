@@ -34,6 +34,7 @@ import { Route as EnPropertiesRouteImport } from './routes/en/properties'
 import { Route as EnSellRouteImport } from './routes/en/sell'
 import { Route as EnValuationRouteImport } from './routes/en/valuation'
 import { Route as ApiPublicInquiryRouteImport } from './routes/api/public/inquiry'
+import { Route as ApiPublicValuationChecklistRouteImport } from './routes/api/public/valuation-checklist'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -161,6 +162,12 @@ const ApiPublicInquiryRoute = ApiPublicInquiryRouteImport.update({
   path: '/api/public/inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicValuationChecklistRoute =
+  ApiPublicValuationChecklistRouteImport.update({
+    id: '/api/public/valuation-checklist',
+    path: '/api/public/valuation-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -194,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
   '/api/public/inquiry': typeof ApiPublicInquiryRoute
+  '/api/public/valuation-checklist': typeof ApiPublicValuationChecklistRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -222,6 +230,7 @@ export interface FileRoutesByTo {
   '/en/valuation': typeof EnValuationRoute
   '/en': typeof EnIndexRoute
   '/api/public/inquiry': typeof ApiPublicInquiryRoute
+  '/api/public/valuation-checklist': typeof ApiPublicValuationChecklistRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -251,6 +260,7 @@ export interface FileRoutesById {
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
   '/api/public/inquiry': typeof ApiPublicInquiryRoute
+  '/api/public/valuation-checklist': typeof ApiPublicValuationChecklistRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/en/valuation'
     | '/en/'
     | '/api/public/inquiry'
+    | '/api/public/valuation-checklist'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/en/valuation'
     | '/en'
     | '/api/public/inquiry'
+    | '/api/public/valuation-checklist'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -337,6 +349,7 @@ export interface FileRouteTypes {
     | '/en/valuation'
     | '/en/'
     | '/api/public/inquiry'
+    | '/api/public/valuation-checklist'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -366,6 +379,7 @@ export interface RootRouteChildren {
   EnValuationRoute: typeof EnValuationRoute
   EnIndexRoute: typeof EnIndexRoute
   ApiPublicInquiryRoute: typeof ApiPublicInquiryRoute
+  ApiPublicValuationChecklistRoute: typeof ApiPublicValuationChecklistRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -546,6 +560,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicInquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/valuation-checklist': {
+      id: '/api/public/valuation-checklist'
+      path: '/api/public/valuation-checklist'
+      fullPath: '/api/public/valuation-checklist'
+      preLoaderRoute: typeof ApiPublicValuationChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -582,6 +603,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnValuationRoute: EnValuationRoute,
   EnIndexRoute: EnIndexRoute,
   ApiPublicInquiryRoute: ApiPublicInquiryRoute,
+  ApiPublicValuationChecklistRoute: ApiPublicValuationChecklistRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

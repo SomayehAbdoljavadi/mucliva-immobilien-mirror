@@ -21,3 +21,4 @@
 - Digital business cards share one component and a central person-data module; QR codes always encode the permanent production URL so printed or shared codes never point to preview hosts.
 
 - The self-hosted mucliva.de Worker has no server secrets, so its forms post to the Lovable-hosted /api/public/inquiry (CORS limited to mucliva.de); intake logic lives once in src/lib/inquiries.server.ts and both paths call it.
+- Seller checklist generation uses a dedicated streaming Gateway server endpoint and shared validated schema; one-use signed challenges and atomic private quotas bound public usage, while property descriptions and results remain transient to avoid storing seller details.

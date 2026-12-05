@@ -57,11 +57,34 @@ export type Database = {
         }
         Relationships: []
       }
+      valuation_checklist_guards: {
+        Row: {
+          attempts: number
+          expires_at: string
+          key: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          expires_at: string
+          key: string
+        }
+        Update: {
+          attempts?: number
+          expires_at?: string
+          key?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      claim_valuation_checklist: {
+        Args: { p_network: string; p_nonce: string }
+        Returns: boolean
+      }
       erase_inquiries_for_email: { Args: { p_email: string }; Returns: number }
       purge_expired_inquiries: {
         Args: Record<PropertyKey, never>

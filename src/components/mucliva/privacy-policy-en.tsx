@@ -96,6 +96,11 @@ export function PrivacyPolicyEn() {
       <section className="legal-block">
         <p>Further information about the provider can be found in the <Link to="/impressum">Legal Notice</Link>.</p>
       </section>
+      <section className="legal-block">
+        <h2>9. AI-assisted preparation checklist</h2>
+        <p>The optional preparation checklist processes your property description, with your explicit consent, through Lovable AI Gateway using an OpenAI model. The legal basis is Art. 6(1)(a) GDPR. Please do not enter names, contact details or an exact address. The description and result are not saved in our database or persistent browser storage and are not emailed. The selected model is called through an endpoint with zero retention at the model provider. Technical processing by the platform remains necessary; potential international transfers require legal review before publication.</p>
+        <p>To prevent misuse, we store only signed network identifiers that are not held in plain text, request counters and one-use security identifiers with a one-hour expiry; expired entries are removed on the next use. The basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR). The checklist is not an automated price valuation, appraisal or legal advice. You may withdraw consent for future processing by no longer using the feature or contacting us.</p>
+      </section>
     </article>
   );
 }

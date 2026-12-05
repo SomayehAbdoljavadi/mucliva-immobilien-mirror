@@ -15,6 +15,13 @@
       "when": 1791903581443,
       "tag": "0001_inquiry_retention",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796504350280,
+      "tag": "0002_valuation_checklist_abuse_guard",
+      "breakpoints": true
     }
   ]
 }
