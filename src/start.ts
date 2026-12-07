@@ -2,6 +2,12 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { maintenanceResponse, shouldBlockPublicRequest } from './lib/site-availability';
+
+const availabilityMiddleware = createMiddleware().server(({ request, next }) => {
+  if (shouldBlockPublicRequest(request.url)) return maintenanceResponse();
+  return next();
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -27,5 +33,5 @@ const csrfMiddleware = createCsrfMiddleware({
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [availabilityMiddleware, errorMiddleware, csrfMiddleware],
 }));

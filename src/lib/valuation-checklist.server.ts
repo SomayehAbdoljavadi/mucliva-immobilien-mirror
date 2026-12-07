@@ -4,7 +4,8 @@ import { checklistInputSchema, checklistSchema, checklistJsonSchema, checklistIn
 const origins = new Set(['https://mucliva.de', 'https://www.mucliva.de', 'https://mucliva-brand-refresh.lovable.app']);
 function allowed(request: Request) {
   const origin = request.headers.get('origin');
-  return !!origin && (origin === new URL(request.url).origin || origins.has(origin));
+  if (!origin) return request.method === 'GET';
+  return origin === new URL(request.url).origin || origins.has(origin);
 }
 function headers(request: Request) {
   const origin = request.headers.get('origin') ?? '';
@@ -87,7 +88,7 @@ export async function handleChecklist(request: Request): Promise<Response> {
           }
           if (event.type === 'response.refusal.delta' || event.type === 'response.refusal.done') refused = true;
           if (event.type === 'response.completed') completed = true;
-          if (event.type === 'response.failed' || event.type === 'response.incomplete' || event.type === 'error') throw new Error('Incomplete model response');
+          if (event.type === 'response.incomplete') throw new Error('Incomplete model response');
         }
         if (refused) send({ type: 'error', code: 'refused' });
         else if (!completed) send({ type: 'error', code: 'generation' });

@@ -1,9 +1,15 @@
 # MUCLIVA website
 
+## Reversible public shutdown
+- [ ] Gate all published pages and submissions with a plain 503 maintenance response; keep private previews accessible.
+- [ ] Apply the gate to the published Lovable deployment and verify direct links.
+- [ ] Identify the actual mucliva.de/www hosting and apply the shutdown where controllable; otherwise document exact remaining steps.
+- [ ] Preserve email, content, records and settings; document owner-authorized restoration.
+
 ## Seller preparation checklist
-- [ ] Add bilingual property description and interactive AI-generated checklist on the valuation page.
-- [ ] Add validated, abuse-limited AI Gateway generation without storing property descriptions.
-- [ ] Verify real generation, errors, and desktop/mobile layouts.
+- [x] Add bilingual property description and interactive AI-generated checklist on the valuation page.
+- [x] Add validated, abuse-limited AI Gateway generation without storing property descriptions.
+- [x] Verify real German/English generation, downloads and desktop/mobile layouts; validation tests pass.
 
 - [x] Inspect references and extract official logo.
 - [x] Build shared design, navigation, footer and eight content pages.

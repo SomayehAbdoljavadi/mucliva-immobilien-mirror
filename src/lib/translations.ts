@@ -2,6 +2,7 @@
 export const en: Record<string, string> = {
  "PERSÖNLICHE VORBEREITUNG · KI-UNTERSTÜTZT": "PERSONAL PREPARATION · AI-ASSISTED",
  "Ihre Vorbereitung.": "Your preparation.",
+ "Ihre Immobilie.": "Your property.",
  "Checkliste zur Bewertung vorbereiten": "Prepare a valuation checklist",
  "Beschreiben Sie Ihre Immobilie": "Describe your property",
  "Zum Beispiel: Wohnung in Schwabing, 85 m², Baujahr 1985, vermietet, Bad 2019 erneuert. Ein Verkauf ist in sechs Monaten geplant.": "For example: Apartment in Schwabing, 85 m², built in 1985, tenanted, bathroom renovated in 2019. Planning to sell in six months.",
