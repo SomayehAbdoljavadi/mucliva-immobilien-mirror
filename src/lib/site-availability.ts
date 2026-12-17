@@ -1,5 +1,5 @@
-// Owner requested a reversible public shutdown. Do not set false without an explicit restoration request.
-export const PUBLIC_SITE_OFFLINE = true;
+// Owner explicitly requested restoration on December 17, 2026.
+export const PUBLIC_SITE_OFFLINE = false;
 const projectId = '909ad7b8-9907-45fc-a877-62bee1bbccf8';
 
 export function isPrivatePreviewUrl(url: string): boolean {
@@ -15,6 +15,15 @@ export function isPrivatePreviewUrl(url: string): boolean {
 
 export function shouldBlockPublicRequest(url: string): boolean {
   return PUBLIC_SITE_OFFLINE && !isPrivatePreviewUrl(url);
+}
+
+export function canonicalPublicRedirect(url: string): Response | undefined {
+  const destination = new URL(url);
+  if (destination.hostname.toLowerCase() !== 'www.mucliva.de') return undefined;
+  destination.hostname = 'mucliva.de';
+  destination.protocol = 'https:';
+  destination.port = '';
+  return Response.redirect(destination.href, 308);
 }
 
 export function maintenanceResponse(): Response {

@@ -29,6 +29,13 @@
       "when": 1796653310858,
       "tag": "0003_pause_public_intake_for_owner_shutdown",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797511586571,
+      "tag": "0004_restore_public_intake_permissions",
+      "breakpoints": true
     }
   ]
 }

@@ -1,10 +1,10 @@
 # MUCLIVA website
 
-## Reversible public shutdown
-- [ ] Gate all published pages and submissions with a plain 503 maintenance response; keep private previews accessible.
-- [ ] Apply the gate to the published Lovable deployment and verify direct links.
-- [ ] Identify the actual mucliva.de/www hosting and apply the shutdown where controllable; otherwise document exact remaining steps.
-- [ ] Preserve email, content, records and settings; document owner-authorized restoration.
+## Public restoration
+- [x] Disable the application shutdown and restore protected submission permissions.
+- [x] Preserve content, images, email settings and private preview.
+- [ ] Publish and verify the restored Lovable site, bilingual pages, cards and contact intake.
+- [ ] Restore the separate production host and www redirect; requires the existing Cloudflare hosting deployment owner if live checks remain blocked.
 
 ## Seller preparation checklist
 - [x] Add bilingual property description and interactive AI-generated checklist on the valuation page.
