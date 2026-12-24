@@ -3,8 +3,9 @@
 ## Public restoration
 - [x] Disable the application shutdown and restore protected submission permissions.
 - [x] Preserve content, images, email settings and private preview.
-- [ ] Publish and verify the restored Lovable site, bilingual pages, cards and contact intake.
-- [ ] Restore the separate production host and www redirect; requires the existing Cloudflare hosting deployment owner if live checks remain blocked.
+- [x] Publish and verify the restored Lovable site, bilingual pages, cards and contact intake.
+- [x] Verify mucliva.de returns 200, language switching works, and both bilingual cards and contact pages render.
+- [ ] Fix www.mucliva.de hosting (currently HTTP 522) and enable a permanent apex redirect preserving path/query; requires the existing Cloudflare hosting owner.
 
 ## Seller preparation checklist
 - [x] Add bilingual property description and interactive AI-generated checklist on the valuation page.
