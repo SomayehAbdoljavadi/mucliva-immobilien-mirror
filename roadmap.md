@@ -42,3 +42,8 @@
 - [x] Brighten 02, 04, 08 (re-rendered) and 09, 14 (exposure only); all other images unchanged.
 - [x] Understated disclosure labels, property 01 title, concise introduction.
 - [x] Check all 15 cards, desktop/mobile, both languages, tests and production build.
+
+## Selected references copy (preview only)
+- [x] Remove statistics, associated styles and public aggregate data.
+- [x] Apply exact bilingual introduction and selected-examples homepage wording.
+- [x] Verify preserved images, filters and desktop/tablet/mobile layouts in both languages; do not publish.

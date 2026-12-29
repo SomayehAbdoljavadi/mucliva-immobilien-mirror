@@ -11,7 +11,7 @@ The sanitized public dataset is `src/lib/references.ts`. Add a unique ID, confir
 
 Bundle optimized WebP images in `src/assets/references/`, with a 640px responsive variant. Local imports intentionally preserve compatibility with the existing self-hosted Worker. Set image classification to `representative`, `ai_generated`, or `verified_original`; only use the last after confirming authenticity, mapping and usage rights. Supply German and English alt text. Each image is individually classified, so galleries can mix classifications safely. Multiple images automatically enable previous/next buttons, arrow keys and swipe. No gallery controls show for the current one-image records.
 
-Add any new property-type translations to `src/lib/translations.ts`. Counts are calculated from the dataset. `referenceSettings.aggregateVolume` is the independently approved aggregate; update it separately when references change. Set `showAggregateVolume` to false to hide it. It is not derived from individual prices.
+Add any new property-type translations to `src/lib/translations.ts`. Only the dynamic filter matching-results count is displayed. Do not add career totals, sales statistics or aggregate transaction volume to the public website or structured data.
 
 ## Image provenance
 All rendered assets use `reference-NN.webp` and `reference-NN-640.webp`. The five uploaded originals were PNG, not WebP; they were encoded to WebP without modifying their visual composition. No original property photographs have been verified.
@@ -34,7 +34,7 @@ All rendered assets use `reference-NN.webp` and `reference-NN-640.webp`. The fiv
 | 14 | Regenerated terracotta/stone ground-floor interior | ai_generated |
 | 15 | Uploaded Sunlit Scandinavian Living Room-2 | representative |
 
-Nine replacement images were generated independently via the Lovable media CLI. Property 01 was retained. Supplied images 05/06/11/12/15 and their responsive variants are byte-for-byte unchanged. The source TXT was neither committed nor uploaded to public storage. Only sanitized city/district facts and the approved aggregate EUR 6,848,000 are in public code.
+Nine replacement images were generated independently via the Lovable media CLI. Property 01 was retained. Supplied images 05/06/11/12/15 and their responsive variants are byte-for-byte unchanged. The source TXT was neither committed nor uploaded to public storage. Only sanitized property facts are in public code; aggregate transaction volume has been removed.
 
 ## Verification
 - Latest automatic build check passed; 61 tests passed.
@@ -46,7 +46,7 @@ Nine replacement images were generated independently via the Lovable media CLI. 
 - Final browser checks reported no page or console errors.
 
 ## Remaining owner review
-Approve the visual presentation and professional attribution before publishing. Confirm image authenticity, mapping and usage rights before replacing any disclosure with verified-original status. The owner confirmed public display of the aggregate volume. Actual multi-image gallery interactions await a future verified image set; only one image per record is supplied now.
+Approve the visual presentation and professional attribution before publishing. Confirm image authenticity, mapping and usage rights before replacing any disclosure with verified-original status. The owner subsequently requested removal of all statistics and public aggregate volume. Actual multi-image gallery interactions await a future verified image set; only one image per record is supplied now.
 
 ## December 29 image refinement
 The owner approved the page design and aggregate statistics. Only generated imagery, statistics and localized labels were refined. IDs 12 and 13 exchange display positions to separate similar supplied living rooms; facts and image mapping remain unchanged. Homepage featured IDs remain 05/06/12.
@@ -57,3 +57,8 @@ The original counters could show lower intermediate values despite correct data.
 The owner approved diversity, arrangement, design, statistics and brand consistency. Images 02, 04 and 08 were re-rendered from their previous versions as brighter, tidier, more welcoming variants with the same rooms and character (02 warmer neutrals, light wood and a plant; 04 neatly made bed and morning light; 08 daylight with the dark wood kept as contrast). Images 09 and 14 received exposure and colour-balance corrections only, with no regeneration. All other images, including property 01 and supplied 05/06/11/12/15, are byte-for-byte unchanged.
 
 Disclosure labels are now small white text on a semi-transparent charcoal background, bottom right, always visible; the SOLD badge is unchanged. Property 01 is titled "Immobilie in Garching" / "Property in Garching". The introduction uses the owner's concise wording with one supporting note; the duplicate subtitle under the heading was removed, and the attribution below the statistics stays. Nothing is published.
+
+## Selected examples wording (latest December 29 request)
+The entire statistics banner, explanatory sentence, styles and public aggregate data are removed. Exact owner-supplied bilingual introductions describe selected examples from Kiarash’s broader career; homepage attribution now does the same. Filters sit directly below the introduction. All property records, images, badges, disclosures and unrelated settings are preserved. Preview only; no publication. Earlier statistics notes above describe superseded versions.
+
+Latest verification: 60 tests pass; automatic build check passed. German and English portfolio and homepage checks passed, including exact copy, no statistics, 6/12/15 loading, combined filters/reset, disclosures, gold note border, 1280/768/390px layouts and no horizontal overflow or browser errors. All 30 reference WebP files match their pre-change fingerprints.

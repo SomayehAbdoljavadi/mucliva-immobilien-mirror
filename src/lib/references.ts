@@ -32,7 +32,6 @@ export type ImageClassification = 'verified_original' | 'representative' | 'ai_g
 export type ReferenceImage = { src: string; small: string; classification: ImageClassification; alt: { de: string; en: string } };
 export type ReferenceProperty = { id: string; propertyType: string; category: 'apartment' | 'house' | 'other'; city: string; district: string; roomCount: number | null; status: 'sold'; images: ReferenceImage[]; featured: boolean; displayOrder: number };
 // Only sanitized public facts. Never add addresses, individual prices or client details here.
-export const referenceSettings = { aggregateVolume: 6848000, showAggregateVolume: true };
 export const referenceProperties: ReferenceProperty[] = [
   { id: '01', propertyType: 'Immobilie in Garching', category: 'other', city: 'Garching', district: '', roomCount: null, status: 'sold', featured: false, displayOrder: 1, images: [{ src: image01, small: small01, classification: 'ai_generated', alt: { de: 'KI-generierte Visualisierung: Immobilie – Garching; keine Originalaufnahme', en: 'Illustration: Property – Garching; not the actual sold property' } }] },
   { id: '02', propertyType: '1-Zimmer-Apartment', category: 'apartment', city: 'München', district: '', roomCount: 1, status: 'sold', featured: false, displayOrder: 2, images: [{ src: image02, small: small02, classification: 'ai_generated', alt: { de: 'KI-generierte Visualisierung: 1-Zimmer-Apartment – München; keine Originalaufnahme', en: 'Illustration: One-room apartment – Munich; not the actual sold property' } }] },
@@ -50,13 +49,6 @@ export const referenceProperties: ReferenceProperty[] = [
   { id: '14', propertyType: '2-Zimmer-Erdgeschosswohnung', category: 'apartment', city: 'München', district: 'Bogenhausen', roomCount: 2, status: 'sold', featured: false, displayOrder: 14, images: [{ src: image14, small: small14, classification: 'ai_generated', alt: { de: 'KI-generierte Visualisierung: 2-Zimmer-Erdgeschosswohnung – München – Bogenhausen; keine Originalaufnahme', en: 'Illustration: Two-room ground-floor apartment – Munich – Bogenhausen; not the actual sold property' } }] },
   { id: '15', propertyType: '3-Zimmer-Wohnung', category: 'apartment', city: 'München', district: 'Westpark', roomCount: 3, status: 'sold', featured: false, displayOrder: 15, images: [{ src: image15, small: small15, classification: 'representative', alt: { de: 'Symbolbild: 3-Zimmer-Wohnung – München – Westpark; keine Originalaufnahme', en: 'Illustration: Three-room apartment – Munich – Westpark; not the actual sold property' } }] },
 ];
-export function referenceStatistics(language: 'de' | 'en') {
- return [
-  { label: 'Erfolgreiche Verkäufe', text: String(referenceProperties.length) },
-  ...(referenceSettings.showAggregateVolume ? [{ label: 'Verkaufsvolumen', text: language === 'de' ? `${(referenceSettings.aggregateVolume / 1000000).toFixed(1).replace('.', ',')} Mio. €` : `€${(referenceSettings.aggregateVolume / 1000000).toFixed(1)} million` }] : []),
-  { label: 'Verkäufe in München', text: String(referenceProperties.filter(p => p.city === 'München').length) },
- ];
-}
 export type ReferencesSearch = { category?: string; location?: string; shown?: number };
 export function validateReferencesSearch(raw: Record<string, unknown>): ReferencesSearch {
   return { ...(typeof raw['category'] === 'string' ? { category: raw['category'] } : {}), ...(typeof raw['location'] === 'string' ? { location: raw['location'] } : {}), ...(typeof raw['shown'] === 'number' && Number.isFinite(raw['shown']) ? { shown: raw['shown'] } : {}) };
