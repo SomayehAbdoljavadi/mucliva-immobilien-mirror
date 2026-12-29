@@ -19,6 +19,7 @@ import { Route as KiarashRouteImport } from './routes/kiarash'
 import { Route as KiarashPahlevaniRouteImport } from './routes/kiarash-pahlevani'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as MehdiRouteImport } from './routes/mehdi'
+import { Route as ReferenzenRouteImport } from './routes/referenzen'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UeberUnsRouteImport } from './routes/ueber-uns'
 import { Route as VerkaufenRouteImport } from './routes/verkaufen'
@@ -31,6 +32,7 @@ import { Route as EnLegalNoticeRouteImport } from './routes/en/legal-notice'
 import { Route as EnMehdiRouteImport } from './routes/en/mehdi'
 import { Route as EnPrivacyPolicyRouteImport } from './routes/en/privacy-policy'
 import { Route as EnPropertiesRouteImport } from './routes/en/properties'
+import { Route as EnReferencesRouteImport } from './routes/en/references'
 import { Route as EnSellRouteImport } from './routes/en/sell'
 import { Route as EnValuationRouteImport } from './routes/en/valuation'
 import { Route as ApiPublicInquiryRouteImport } from './routes/api/public/inquiry'
@@ -85,6 +87,11 @@ const KontaktRoute = KontaktRouteImport.update({
 const MehdiRoute = MehdiRouteImport.update({
   id: '/mehdi',
   path: '/mehdi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferenzenRoute = ReferenzenRouteImport.update({
+  id: '/referenzen',
+  path: '/referenzen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -147,6 +154,11 @@ const EnPropertiesRoute = EnPropertiesRouteImport.update({
   path: '/en/properties',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnReferencesRoute = EnReferencesRouteImport.update({
+  id: '/en/references',
+  path: '/en/references',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnSellRoute = EnSellRouteImport.update({
   id: '/en/sell',
   path: '/en/sell',
@@ -186,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/kiarash-pahlevani': typeof KiarashPahlevaniRoute
   '/kontakt': typeof KontaktRoute
   '/mehdi': typeof MehdiRoute
+  '/referenzen': typeof ReferenzenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ueber-uns': typeof UeberUnsRoute
   '/verkaufen': typeof VerkaufenRoute
@@ -197,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/en/mehdi': typeof EnMehdiRoute
   '/en/privacy-policy': typeof EnPrivacyPolicyRoute
   '/en/properties': typeof EnPropertiesRoute
+  '/en/references': typeof EnReferencesRoute
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
@@ -215,6 +229,7 @@ export interface FileRoutesByTo {
   '/kiarash-pahlevani': typeof KiarashPahlevaniRoute
   '/kontakt': typeof KontaktRoute
   '/mehdi': typeof MehdiRoute
+  '/referenzen': typeof ReferenzenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ueber-uns': typeof UeberUnsRoute
   '/verkaufen': typeof VerkaufenRoute
@@ -226,6 +241,7 @@ export interface FileRoutesByTo {
   '/en/mehdi': typeof EnMehdiRoute
   '/en/privacy-policy': typeof EnPrivacyPolicyRoute
   '/en/properties': typeof EnPropertiesRoute
+  '/en/references': typeof EnReferencesRoute
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en': typeof EnIndexRoute
@@ -245,6 +261,7 @@ export interface FileRoutesById {
   '/kiarash-pahlevani': typeof KiarashPahlevaniRoute
   '/kontakt': typeof KontaktRoute
   '/mehdi': typeof MehdiRoute
+  '/referenzen': typeof ReferenzenRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ueber-uns': typeof UeberUnsRoute
   '/verkaufen': typeof VerkaufenRoute
@@ -256,6 +273,7 @@ export interface FileRoutesById {
   '/en/mehdi': typeof EnMehdiRoute
   '/en/privacy-policy': typeof EnPrivacyPolicyRoute
   '/en/properties': typeof EnPropertiesRoute
+  '/en/references': typeof EnReferencesRoute
   '/en/sell': typeof EnSellRoute
   '/en/valuation': typeof EnValuationRoute
   '/en/': typeof EnIndexRoute
@@ -276,6 +294,7 @@ export interface FileRouteTypes {
     | '/kiarash-pahlevani'
     | '/kontakt'
     | '/mehdi'
+    | '/referenzen'
     | '/sitemap.xml'
     | '/ueber-uns'
     | '/verkaufen'
@@ -287,6 +306,7 @@ export interface FileRouteTypes {
     | '/en/mehdi'
     | '/en/privacy-policy'
     | '/en/properties'
+    | '/en/references'
     | '/en/sell'
     | '/en/valuation'
     | '/en/'
@@ -305,6 +325,7 @@ export interface FileRouteTypes {
     | '/kiarash-pahlevani'
     | '/kontakt'
     | '/mehdi'
+    | '/referenzen'
     | '/sitemap.xml'
     | '/ueber-uns'
     | '/verkaufen'
@@ -316,6 +337,7 @@ export interface FileRouteTypes {
     | '/en/mehdi'
     | '/en/privacy-policy'
     | '/en/properties'
+    | '/en/references'
     | '/en/sell'
     | '/en/valuation'
     | '/en'
@@ -334,6 +356,7 @@ export interface FileRouteTypes {
     | '/kiarash-pahlevani'
     | '/kontakt'
     | '/mehdi'
+    | '/referenzen'
     | '/sitemap.xml'
     | '/ueber-uns'
     | '/verkaufen'
@@ -345,6 +368,7 @@ export interface FileRouteTypes {
     | '/en/mehdi'
     | '/en/privacy-policy'
     | '/en/properties'
+    | '/en/references'
     | '/en/sell'
     | '/en/valuation'
     | '/en/'
@@ -364,6 +388,7 @@ export interface RootRouteChildren {
   KiarashPahlevaniRoute: typeof KiarashPahlevaniRoute
   KontaktRoute: typeof KontaktRoute
   MehdiRoute: typeof MehdiRoute
+  ReferenzenRoute: typeof ReferenzenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UeberUnsRoute: typeof UeberUnsRoute
   VerkaufenRoute: typeof VerkaufenRoute
@@ -375,6 +400,7 @@ export interface RootRouteChildren {
   EnMehdiRoute: typeof EnMehdiRoute
   EnPrivacyPolicyRoute: typeof EnPrivacyPolicyRoute
   EnPropertiesRoute: typeof EnPropertiesRoute
+  EnReferencesRoute: typeof EnReferencesRoute
   EnSellRoute: typeof EnSellRoute
   EnValuationRoute: typeof EnValuationRoute
   EnIndexRoute: typeof EnIndexRoute
@@ -453,6 +479,13 @@ declare module '@tanstack/react-router' {
       path: '/mehdi'
       fullPath: '/mehdi'
       preLoaderRoute: typeof MehdiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referenzen': {
+      id: '/referenzen'
+      path: '/referenzen'
+      fullPath: '/referenzen'
+      preLoaderRoute: typeof ReferenzenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -539,6 +572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnPropertiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/references': {
+      id: '/en/references'
+      path: '/en/references'
+      fullPath: '/en/references'
+      preLoaderRoute: typeof EnReferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/sell': {
       id: '/en/sell'
       path: '/en/sell'
@@ -588,6 +628,7 @@ const rootRouteChildren: RootRouteChildren = {
   KiarashPahlevaniRoute: KiarashPahlevaniRoute,
   KontaktRoute: KontaktRoute,
   MehdiRoute: MehdiRoute,
+  ReferenzenRoute: ReferenzenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UeberUnsRoute: UeberUnsRoute,
   VerkaufenRoute: VerkaufenRoute,
@@ -599,6 +640,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnMehdiRoute: EnMehdiRoute,
   EnPrivacyPolicyRoute: EnPrivacyPolicyRoute,
   EnPropertiesRoute: EnPropertiesRoute,
+  EnReferencesRoute: EnReferencesRoute,
   EnSellRoute: EnSellRoute,
   EnValuationRoute: EnValuationRoute,
   EnIndexRoute: EnIndexRoute,

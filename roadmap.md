@@ -26,3 +26,9 @@
 - [ ] Final legal review of Datenschutz (lawful bases, Lovable DPA, data location)
 - [ ] Notification emails in info@mucliva.de mailbox must follow the same 6-month deletion manually
 - [ ] Email domain notify.mucliva.de DNS verification; connect mucliva.de after publishing
+
+## Professional references (preview only)
+- [x] Build bilingual portfolio, filters, statistics, navigation and homepage selections.
+- [x] Integrate five supplied and ten individually generated illustrative images.
+- [x] Verify privacy, interactions, layouts and build; deliver image mapping and review links.
+- [ ] Owner visual/content approval before publication; references remain preview-only.

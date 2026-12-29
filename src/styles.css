@@ -424,3 +424,56 @@ html[dir="rtl"] .hero-content { text-align:right; }
 .team-contact-card:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
 @media(max-width:520px) { .team-contacts-grid { grid-template-columns:minmax(0,260px); gap:16px; } }
 @media(prefers-reduced-motion:reduce) { .team-contact-card { transition:none; } .team-contact-card:hover { transform:none; } }
+
+/* References: editorial portfolio, sharing MUCLIVA's semantic palette. */
+.reference-intro { padding-block:64px 42px; display:grid; grid-template-columns:1.1fr 1fr; gap:70px; align-items:end; }
+.reference-intro h1 { font-size:clamp(45px, 5vw, 68px); line-height:1.06; margin-bottom:18px; }
+.reference-intro .eyebrow { margin-bottom:18px; }
+.reference-subtitle { color:var(--muted-foreground); font-size:14px; margin-bottom:0; }
+.reference-intro-copy>p { font-size:13px; line-height:1.9; }
+.reference-attribution { font-size:11px; line-height:1.8; color:var(--muted-foreground); padding-left:16px; border-left:2px solid var(--gold); }
+.reference-intro-copy .reference-attribution { font-size:11px; margin-bottom:0; }
+.reference-stats-wrap { background:var(--muted); padding:30px 38px 20px; }
+.reference-stats { display:grid; }
+.reference-stats>div { display:flex; flex-direction:column; padding:0 28px; border-left:1px solid var(--border); }
+.reference-stats>div:first-child { border:0; padding-left:0; }
+.reference-stat-number { font-family:var(--font-display); font-size:48px; font-variant-numeric:tabular-nums; line-height:1.15; }
+.reference-stat-label { font-size:11px; margin-top:8px; }
+.reference-stat-note { font-size:10px; color:var(--muted-foreground); margin:22px 0 0; }
+.reference-portfolio { padding-block:45px 65px; }
+.reference-filters { display:flex; justify-content:space-between; align-items:center; gap:24px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+.reference-type-filters { display:flex; flex-wrap:wrap; gap:10px 24px; }
+.reference-type-filters button { font-size:12px; padding-block:10px; border-bottom:1px solid transparent; color:var(--muted-foreground); cursor:pointer; }
+.reference-type-filters button[aria-pressed=true] { color:var(--foreground); border-color:var(--gold); }
+.reference-type-filters button:hover { color:var(--foreground); }
+.reference-type-filters button:focus-visible { outline:2px solid var(--ring); outline-offset:5px; }
+.reference-location-filter { display:flex; align-items:center; gap:12px; font-size:11px; }
+.reference-location-filter select { border:1px solid var(--border); background:var(--background); color:var(--foreground); padding:10px 28px 10px 12px; font:inherit; min-height:42px; }
+.reference-results { display:flex; justify-content:space-between; align-items:center; margin:18px 0 22px; font-size:11px; color:var(--muted-foreground); }
+.reference-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 26px; }
+.reference-card { min-width:0; }
+.reference-image { position:relative; aspect-ratio:3/2; overflow:hidden; background:var(--muted); }
+.reference-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 500ms ease; }
+.reference-sold { position:absolute; top:14px; left:14px; padding:7px 11px; background:var(--brand-surface); color:var(--brand-surface-foreground); font-size:9px; letter-spacing:.1em; }
+.reference-disclosure { position:absolute; bottom:10px; right:10px; max-width:calc(100% - 20px); background:var(--brand-surface); color:var(--brand-surface-foreground); padding:5px 8px; font-size:9px; line-height:1.5; }
+.reference-caption { padding-top:16px; }
+.reference-location { font-size:10px; letter-spacing:.035em; color:var(--muted-foreground); }
+.reference-caption h3 { font-size:26px; line-height:1.2; margin:7px 0 0; }
+.reference-more { text-align:center; margin-top:38px; }
+.reference-more button { min-height:46px; padding-inline:24px; border-radius:0; box-shadow:none; font-size:12px; }
+.reference-privacy-note { max-width:760px; font-size:11px; line-height:1.9; color:var(--muted-foreground); margin:32px 0 0; }
+.reference-empty { padding:40px 0; }
+.reference-gallery { position:absolute; inset:50% 10px auto; display:flex; align-items:center; justify-content:space-between; color:var(--brand-surface-foreground); }
+.reference-gallery>span { background:var(--brand-surface); padding:5px 8px; font-size:10px; }
+.reference-cta { padding-block:60px; background:var(--muted); }
+.reference-cta h2 { max-width:750px; font-size:44px; }
+.reference-cta p { max-width:650px; font-size:13px; line-height:1.9; }
+.reference-cta-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:28px; }
+.reference-cta-actions a { min-height:46px; border-radius:0; font-size:12px; padding-inline:20px; box-shadow:none; }
+.featured-references .section-intro { margin-bottom:22px; }
+.featured-references .reference-attribution { margin-bottom:28px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) { .reference-card:hover .reference-image img { transform:scale(1.03); } }
+@media(max-width:1200px) and (min-width:901px) { .desktop-nav { gap:11px; } .desktop-nav a { font-size:11px; } .nav-cta { display:none; } }
+@media(max-width:1023px) { .reference-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .reference-intro { gap:35px; } .reference-filters { align-items:start; } .reference-type-filters { gap:8px 15px; } }
+@media(max-width:650px) { .reference-intro { grid-template-columns:1fr; gap:24px; padding-block:40px 30px; } .reference-intro h1 { font-size:45px; } .reference-grid { grid-template-columns:1fr; gap:28px; } .reference-stats-wrap { padding:25px 16px 20px; } .reference-stats>div { padding:0 10px; } .reference-stat-number { font-size:30px; } .reference-stat-label { font-size:9px; } .reference-stat-note { font-size:9px; } .reference-portfolio { padding-block:28px 45px; } .reference-filters { flex-direction:column; gap:20px; } .reference-location-filter { width:100%; justify-content:space-between; } .reference-location-filter select { flex:1; max-width:230px; } .reference-caption h3 { font-size:27px; } .reference-cta { padding-block:45px; } .reference-cta h2 { font-size:36px; } .reference-cta-actions { flex-direction:column; align-items:start; } .reference-cta-actions a { white-space:normal; height:auto; max-width:100%; } }
+@media(prefers-reduced-motion:reduce) { .reference-image img { transition:none; } }

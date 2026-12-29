@@ -23,3 +23,5 @@
 - The self-hosted mucliva.de Worker has no server secrets, so its forms post to the Lovable-hosted /api/public/inquiry (CORS limited to mucliva.de); intake logic lives once in src/lib/inquiries.server.ts and both paths call it.
 - Seller checklist generation uses a dedicated streaming Gateway server endpoint and shared validated schema; one-use signed challenges and atomic private quotas bound public usage, while property descriptions and results remain transient to avoid storing seller details.
 - Keep the reversible availability gate disabled during normal operation; only explicit owner shutdown requests enable it. Canonical www redirects preserve paths and queries; preview access and email settings stay unchanged.
+
+- Keep professional sales references in the sanitized references module, separate from available listings; never store confidential source addresses or individual prices in public assets or code.

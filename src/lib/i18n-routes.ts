@@ -6,6 +6,7 @@ export const deToEn = {
   '/verkaufen': '/en/sell',
   '/bewertung': '/en/valuation',
   '/immobilien': '/en/properties',
+  '/referenzen': '/en/references',
   '/ueber-uns': '/en/about',
   '/kontakt': '/en/contact',
   '/impressum': '/en/legal-notice',
