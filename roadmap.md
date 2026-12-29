@@ -31,4 +31,9 @@
 - [x] Build bilingual portfolio, filters, statistics, navigation and homepage selections.
 - [x] Integrate five supplied and ten individually generated illustrative images.
 - [x] Verify privacy, interactions, layouts and build; deliver image mapping and review links.
-- [ ] Owner visual/content approval before publication; references remain preview-only.
+- [ ] Owner final image/content approval before publication; page design and aggregate volume approved, references remain preview-only.
+
+## References image refinement (preview only)
+- [x] Regenerate nine repetitive images; preserve 01 and supplied 05/06/11/12/15.
+- [x] Keep approved statistics immediately exact and localize their display.
+- [x] Verify full portfolio, language switching, mobile/reduced-motion/print values; deliver screenshot.

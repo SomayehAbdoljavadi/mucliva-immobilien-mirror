@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/lib/preferences';
-import { filterReferences, referenceProperties, referenceSettings, visibleReferenceCount, type ReferenceProperty, type ReferencesSearch, type ImageClassification } from '@/lib/references';
+import { referenceStatistics, filterReferences, referenceProperties, visibleReferenceCount, type ReferenceProperty, type ReferencesSearch, type ImageClassification } from '@/lib/references';
 import { Link } from './localized-link';
 
 const attribution = 'Berufliche Verkaufsreferenzen von Kiarash Pahlevani. Einzelne Verkäufe erfolgten vor seiner Tätigkeit bei MUCLIVA.';
@@ -30,23 +30,9 @@ export function ReferencePropertyCard({ property, priority = false }: { property
 }
 export function ReferencesStatistics() {
  const { t, language } = useLanguage();
- const section = useRef<HTMLDivElement>(null);
- const [progress, setProgress] = useState(1);
- useEffect(() => {
-  if (!section.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let frame = 0; let started = false;
-  const observer = new IntersectionObserver(entries => {
-   if (!entries.some(e => e.isIntersecting) || started) return;
-   started = true; observer.disconnect(); const start = performance.now();
-   const tick = (now: number) => { const next = Math.min(1, (now - start) / 950); setProgress(1 - Math.pow(1 - next, 3)); if (next < 1) frame = requestAnimationFrame(tick); };
-   frame = requestAnimationFrame(tick);
-  }, { threshold: 0.3 });
-  observer.observe(section.current); return () => { observer.disconnect(); cancelAnimationFrame(frame); };
- }, []);
- const count = referenceProperties.length; const munich = referenceProperties.filter(p => p.city === 'München').length;
- const volume = referenceSettings.aggregateVolume / 1000000;
- const values = [{ value: count, label: 'Erfolgreiche Verkäufe', text: (n: number) => String(Math.round(n)) }, ...(referenceSettings.showAggregateVolume ? [{ value: volume, label: 'Verkaufsvolumen', text: (n: number) => language === 'de' ? `${n.toFixed(1).replace('.', ',')} Mio. €` : `€${n.toFixed(1)}M` }] : []), { value: munich, label: 'Verkäufe in München', text: (n: number) => String(Math.round(n)) }];
- return <div className="reference-stats-wrap" ref={section}><div className="reference-stats" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))` }}>{values.map(v => <div key={v.label}><span className="reference-stat-number" aria-hidden="true">{v.text(v.value * progress)}</span><span className="sr-only">{v.text(v.value)}</span><span className="reference-stat-label">{t(v.label)}</span></div>)}</div><p className="reference-stat-note">{t('Die Kennzahlen beziehen sich auf die dargestellten beruflichen Referenzen von Kiarash Pahlevani.')}</p></div>;
+ // Approved totals stay exact in SSR, screenshots, reduced motion and print.
+ const values = referenceStatistics(language);
+ return <div className="reference-stats-wrap"><div className="reference-stats" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))` }}>{values.map(v => <div key={v.label}><span className="reference-stat-number">{v.text}</span><span className="reference-stat-label">{t(v.label)}</span></div>)}</div><p className="reference-stat-note">{t('Die Kennzahlen beziehen sich auf die dargestellten beruflichen Referenzen von Kiarash Pahlevani.')}</p></div>;
 }
 export function ReferencesCTA() {
  const { t } = useLanguage();

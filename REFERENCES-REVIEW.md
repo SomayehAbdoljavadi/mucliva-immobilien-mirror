@@ -19,25 +19,25 @@ All rendered assets use `reference-NN.webp` and `reference-NN-640.webp`. The fiv
 | ID | Image source | Classification |
 | --- | --- | --- |
 | 01 | Newly generated Garching facade detail | ai_generated |
-| 02 | Newly generated compact Munich one-room apartment | ai_generated |
-| 03 | Newly generated Munich living/dining area | ai_generated |
-| 04 | Newly generated Neufahrn studio | ai_generated |
+| 02 | Regenerated grey-and-white compact urban studio | ai_generated |
+| 03 | Regenerated sage-green kitchen and dining area | ai_generated |
+| 04 | Regenerated blue-accented sleeping studio | ai_generated |
 | 05 | Uploaded Sunlit Townhouse Garden Patio-3 | representative |
 | 06 | Uploaded Sunny Modern House and Garden-4 | representative |
-| 07 | Newly generated ground-floor living area, Berg am Laim | ai_generated |
-| 08 | Newly generated compact Pasing apartment | ai_generated |
-| 09 | Newly generated Neuperlach family living/dining area | ai_generated |
-| 10 | Newly generated Bogenhausen living room | ai_generated |
+| 07 | Regenerated moss-green garden-facing interior, Berg am Laim | ai_generated |
+| 08 | Regenerated charcoal/walnut compact Pasing apartment | ai_generated |
+| 09 | Regenerated navy-sofa family apartment with bookshelves | ai_generated |
+| 10 | Regenerated classic walnut Bogenhausen interior | ai_generated |
 | 11 | Uploaded Airy Scandinavian Living Room Retreat-1 | representative |
 | 12 | Uploaded Scandinavian Living Room with Autumn Views-5 | representative |
-| 13 | Newly generated Neufahrn family living area | ai_generated |
-| 14 | Newly generated distinct Bogenhausen ground-floor living room | ai_generated |
+| 13 | Regenerated blue-and-white family kitchen/dining area | ai_generated |
+| 14 | Regenerated terracotta/stone ground-floor interior | ai_generated |
 | 15 | Uploaded Sunlit Scandinavian Living Room-2 | representative |
 
-Ten individual generation jobs used the Lovable media CLI, with uploaded images as visual references. The source TXT was neither committed nor uploaded to public storage. Only sanitized city/district facts and the approved aggregate EUR 6,848,000 are in public code.
+Nine replacement images were generated independently via the Lovable media CLI. Property 01 was retained. Supplied images 05/06/11/12/15 and their responsive variants are byte-for-byte unchanged. The source TXT was neither committed nor uploaded to public storage. Only sanitized city/district facts and the approved aggregate EUR 6,848,000 are in public code.
 
 ## Verification
-- Production build succeeded; 58 tests passed.
+- Latest automatic build check passed; 61 tests passed.
 - Browser checked German/English routes, both language-switch directions, six-at-a-time loading (6/12/15), combined filters, empty results, reset, URL reload persistence, each location and all 15 images/disclosures.
 - Checked 375, 390, 768, 1024, 1440 and 1920px without horizontal overflow; correct 1/2/3-column layouts.
 - Checked navigation, footer, homepage featured IDs 05/06/12, valuation/contact links, keyboard focus, hover, dark theme and reduced motion.
@@ -46,4 +46,9 @@ Ten individual generation jobs used the Lovable media CLI, with uploaded images 
 - Final browser checks reported no page or console errors.
 
 ## Remaining owner review
-Approve the visual presentation and professional attribution before publishing. Confirm image authenticity, mapping and usage rights before replacing any disclosure with verified-original status. Confirm whether to retain the approved aggregate volume on publication. Actual multi-image gallery interactions await a future verified image set; only one image per record is supplied now.
+Approve the visual presentation and professional attribution before publishing. Confirm image authenticity, mapping and usage rights before replacing any disclosure with verified-original status. The owner confirmed public display of the aggregate volume. Actual multi-image gallery interactions await a future verified image set; only one image per record is supplied now.
+
+## December 29 image refinement
+The owner approved the page design and aggregate statistics. Only generated imagery, statistics and localized labels were refined. IDs 12 and 13 exchange display positions to separate similar supplied living rooms; facts and image mapping remain unchanged. Homepage featured IDs remain 05/06/12.
+
+The original counters could show lower intermediate values despite correct data. Counters now show final approved totals immediately, without count-up: DE 15 / 6,8 Mio. € / 10; EN 15 / €6.8 million / 10. Native language switching, reload, scroll, reduced motion, six viewport widths and German/English browser PDF text were checked. No individual transaction amounts are exposed. Full-portfolio visual review shows fifteen distinct images. Nothing is published.

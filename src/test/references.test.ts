@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterReferences, referenceProperties, referenceSettings, visibleReferenceCount } from '@/lib/references';
+import { referenceStatistics, filterReferences, referenceProperties, referenceSettings, visibleReferenceCount } from '@/lib/references';
 import { alternatesFor } from '@/lib/i18n-routes';
 describe('Professional references', () => {
  it('keeps fifteen distinct sold records with ten Munich references', () => {
@@ -27,6 +27,16 @@ describe('Professional references', () => {
   expect(referenceProperties.filter(p => p.images[0]?.classification === 'ai_generated')).toHaveLength(10);
   expect(new Set(referenceProperties.map(p => p.images[0]?.src)).size).toBe(15);
   expect(referenceProperties.every(p => !('price' in p) && !('address' in p))).toBe(true);
+  expect(referenceProperties.filter(p => p.featured).map(p => p.id)).toEqual(['05','06','12']);
+ });
+ it('renders the approved German totals immediately without intermediate values', () => {
+  expect(referenceStatistics('de').map(s => s.text)).toEqual(['15', '6,8 Mio. €', '10']);
+ });
+ it('renders the approved English totals and labels', () => {
+  expect(referenceStatistics('en').map(s => s.text)).toEqual(['15', '€6.8 million', '10']);
+ });
+ it('balances the portfolio without changing IDs or homepage selections', () => {
+  expect(filterReferences().map(p => p.id)).toEqual(['01','02','03','04','05','06','07','08','09','10','11','13','12','14','15']);
   expect(referenceProperties.filter(p => p.featured).map(p => p.id)).toEqual(['05','06','12']);
  });
  it('maps both language versions', () => {
