@@ -37,3 +37,8 @@
 - [x] Regenerate nine repetitive images; preserve 01 and supplied 05/06/11/12/15.
 - [x] Keep approved statistics immediately exact and localize their display.
 - [x] Verify full portfolio, language switching, mobile/reduced-motion/print values; deliver screenshot.
+
+## References final visual refinement (preview only)
+- [x] Brighten 02, 04, 08 (re-rendered) and 09, 14 (exposure only); all other images unchanged.
+- [x] Understated disclosure labels, property 01 title, concise introduction.
+- [x] Check all 15 cards, desktop/mobile, both languages, tests and production build.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { referenceStatistics, filterReferences, referenceProperties, referenceSettings, visibleReferenceCount } from '@/lib/references';
+import { en as translations } from '@/lib/translations';
 import { alternatesFor } from '@/lib/i18n-routes';
 describe('Professional references', () => {
  it('keeps fifteen distinct sold records with ten Munich references', () => {
@@ -38,6 +39,10 @@ describe('Professional references', () => {
  it('balances the portfolio without changing IDs or homepage selections', () => {
   expect(filterReferences().map(p => p.id)).toEqual(['01','02','03','04','05','06','07','08','09','10','11','13','12','14','15']);
   expect(referenceProperties.filter(p => p.featured).map(p => p.id)).toEqual(['05','06','12']);
+ });
+ it('titles the first reference without inventing a property type', () => {
+  expect(referenceProperties[0]?.propertyType).toBe('Immobilie in Garching');
+  expect(translations['Immobilie in Garching']).toBe('Property in Garching');
  });
  it('maps both language versions', () => {
   expect(alternatesFor('/referenzen')).toEqual({ de: '/referenzen', en: '/en/references' });

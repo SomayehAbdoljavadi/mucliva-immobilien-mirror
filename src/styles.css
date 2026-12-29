@@ -455,7 +455,10 @@ html[dir="rtl"] .hero-content { text-align:right; }
 .reference-image { position:relative; aspect-ratio:3/2; overflow:hidden; background:var(--muted); }
 .reference-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 500ms ease; }
 .reference-sold { position:absolute; top:14px; left:14px; padding:7px 11px; background:var(--brand-surface); color:var(--brand-surface-foreground); font-size:9px; letter-spacing:.1em; }
-.reference-disclosure { position:absolute; bottom:10px; right:10px; max-width:calc(100% - 20px); background:var(--brand-surface); color:var(--brand-surface-foreground); padding:5px 8px; font-size:9px; line-height:1.5; }
+:root { --image-scrim:rgb(24 28 27 / .68); --image-scrim-foreground:#fff; }
+/* Understated disclosure: always visible bottom-right, secondary to the sold badge. */
+.reference-disclosure { position:absolute; bottom:8px; right:8px; max-width:calc(100% - 16px); background:var(--image-scrim); color:var(--image-scrim-foreground); padding:2px 7px; font-size:10px; font-weight:500; letter-spacing:.02em; line-height:1.6; border-radius:2px; backdrop-filter:blur(3px); }
+.reference-intro h1:last-child { margin-bottom:0; }
 .reference-caption { padding-top:16px; }
 .reference-location { font-size:10px; letter-spacing:.035em; color:var(--muted-foreground); }
 .reference-caption h3 { font-size:26px; line-height:1.2; margin:7px 0 0; }
